@@ -16,6 +16,8 @@ CREATE TYPE cat_objet AS ENUM (
 
 CREATE TYPE etat_objet AS ENUM ('bon état', 'à réparer', 'hors service');
 
+CREATE TYPE statut_reparation AS ENUM ('Réussie', 'Echouée');
+
 
 CREATE TABLE
     adherent (
@@ -45,7 +47,7 @@ CREATE TABLE
         type type_depose NOT NULL,
         adherent_id INTEGER NOT NULL REFERENCES adherent (id_adherent),
         nb_objets INTEGER NOT NULL,
-        date_depose DATE NOT NULL,
+        date_depose DATE NOT NULL
        
     );
 
@@ -64,7 +66,7 @@ CREATE TABLE
 CREATE TABLE
     objet (
         id_objet INTEGER PRIMARY KEY,
-        depose_id INTEGER NOT NULL REFERENCES depose (depose_id),
+        depose_id INTEGER NOT NULL REFERENCES depose (id),
         poids NUMERIC NOT NULL,
         etat etat_objet,
         categorie cat_objet
@@ -74,7 +76,9 @@ CREATE TABLE
     reparation (
         id INTEGER PRIMARY KEY,
         objet_id INTEGER NOT NULL REFERENCES objet (id_objet),
-        session_id INTEGER NOT NULL REFERENCES atelier (id_session)
+        session_id INTEGER NOT NULL REFERENCES atelier (id_session),
+        statut statut_reparation NOT NULL, 
+        temps_reparation NUMERIC NOT NULL
     );
 
 CREATE TABLE
@@ -91,6 +95,7 @@ CREATE TABLE
         prix_vente NUMERIC NOT NULL,
         date_vente TIMESTAMP NOT NULL,
         qte_vente INTEGER NOT NULL,
+        montant_remise NUMERIC, 
         reglement mode_paiement NOT NULL
     );
 

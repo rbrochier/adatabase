@@ -1,0 +1,17 @@
+DROP TABLE IF EXISTS recyclage;
+DROP TABLE IF EXISTS participation;
+DROP TABLE IF EXISTS vente;
+DROP TABLE IF EXISTS boutique;
+DROP TABLE IF EXISTS reparation;
+DROP TABLE IF EXISTS objet;
+DROP TABLE IF EXISTS atelier;
+DROP TABLE IF EXISTS depose;
+DROP TABLE IF EXISTS benevole;
+DROP TABLE IF EXISTS adherent;
+
+DROP TYPE IF EXISTS type_depose;
+DROP TYPE IF EXISTS type_recyclage;
+DROP TYPE IF EXISTS mode_paiement;
+DROP TYPE IF EXISTS cat_objet;
+DROP TYPE IF EXISTS etat_objet;
+DROP TYPE IF EXISTS statut_reparation;

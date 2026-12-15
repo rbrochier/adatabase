@@ -12,8 +12,6 @@ Depose (type, nbObjets, #IdObjet, DateDepose)
 
 Ventes (IdFacture, #IdAdherent, #IdObjet, DateFacture, PrixVente QtéVente, MontantRemise, ModePaiement)
 
-Emploi du Temps (#IdBenevole, #NumSession)
-
 Reparations (#IdObjet, #NumSession, DateDebut, DateFin)
 
 Participation (#NumAdherent, #NumSession)
