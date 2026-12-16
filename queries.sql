@@ -33,8 +33,7 @@ ORDER BY
 /* J'ai pu apprendre la notion de COALESCE qui permet de faire des calculs sans erreurs.
 dans ce cas présent, s'il rencontre une valeur NULL il la remplace par 0 
 et cela ne fait pas d'erreur sur les calculs entre prix de ventes et montants de remises.
-*/
-
+ */
 SELECT
     o.categorie,
     SUM(prix_vente) AS "total en € ",
@@ -49,8 +48,7 @@ ORDER BY
 
 SELECT
     o.categorie,
-    SUM(v.prix_vente * v.qte_vente) - COALESCE(SUM(v.montant_remise), 0)
-    AS "total en €",
+    SUM(v.prix_vente * v.qte_vente) - COALESCE(SUM(v.montant_remise), 0) AS "total en €",
     COUNT(*) AS "nb d'objets vendus"
 FROM
     vente v
@@ -70,7 +68,6 @@ WHERE
     a.date_atelier BETWEEN '2026-01-01' AND '2026-12-31';
 
 /* QUESTION 5 */
-
 SELECT
     ROUND(
         100.0 * COUNT(*) FILTER (
@@ -90,14 +87,39 @@ FROM
     reparation;
 
 /* QUESTION 6 */
-
-SELECT * 
-FROM adherent
-WHERE nb_depots > 3;
+SELECT
+    *
+FROM
+    adherent
+WHERE
+    nb_depots > 3;
 
 /* QUESTION 7 */
+SELECT
+    SUM(o.poids)
+FROM
+    objet o
+    JOIN recyclage r ON r.objet_id = o.id_objet
+WHERE
+    r.type != 'Dechetterie';
 
-SELECT SUM (o.poids) 
-FROM objet o
-JOIN recyclage r ON r.objet_id = o.id_objet
-WHERE r.type != 'Dechetterie';
+/* QUESTION 8 */
+SELECT
+    ROUND(100.0 * SUM(nb_presences) / SUM(nb_inscrits), 1) AS "Taux de présence en %"
+FROM
+    atelier;
+
+
+/* QUESTION 9 */
+
+SELECT *
+FROM benevole
+WHERE competences = 'électricité';
+
+
+/* QUESTION 10 */
+
+SELECT *
+FROM boutique 
+WHERE date_rayon <= CURRENT_DATE - INTERVAL '6 months'
+AND date_sortie IS NULL;

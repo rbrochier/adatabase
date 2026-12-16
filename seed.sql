@@ -82,8 +82,6 @@ VALUES
         0
     );
 
-
-
 INSERT INTO
     benevole (
         id_benevole,
@@ -121,7 +119,54 @@ VALUES
         'jg-gonza@outlook.fr',
         'informatique',
         '2017-01-18'
+    ),
+    (
+        4,
+        'Lefèvre',
+        'Nadia',
+        '0611223344',
+        'nadia.lefevre@exemple.fr',
+        'menuiserie',
+        '2019-03-04'
+    ),
+    (
+        5,
+        'Okafor',
+        'Daniel',
+        '0622334455',
+        'daniel.okafor@exemple.fr',
+        'vente',
+        '2020-09-15'
+    ),
+    (
+        6,
+        'Roux',
+        'Camille',
+        '0633445566',
+        'camille.roux@exemple.fr',
+        'électricité',
+        '2022-02-21'
+    ),
+    (
+        7,
+        'Haddad',
+        'Samir',
+        '0644556677',
+        'samir.haddad@exemple.fr',
+        'électricité',
+        '2024-06-10'
+    ),
+    (
+        8,
+        'Petit',
+        'Élodie',
+        '0655667788',
+        'elodie.petit@exemple.fr',
+        'couture',
+        '2026-10-01'
     );
+
+;
 
 INSERT INTO
     depose (id, type, adherent_id, nb_objets, date_depose)
@@ -171,6 +216,45 @@ VALUES
         5,
         3,
         3
+    ),
+    (
+        4,
+        'Petit électroménager',
+        3,
+        '2026-11-07',
+        8,
+        6,
+        5
+    ),
+    (
+        5,
+        'Réparation de vélos',
+        2,
+        '2026-11-14',
+        6,
+        6,
+        4
+    ),
+    (6, 'Couture et ourlets', 1, '2026-11-21', 6, 4, 4),
+    (7, 'Jouets en bois', 2, '2026-11-28', 5, 2, 1),
+    (
+        8,
+        'Diagnostic d''appareils',
+        3,
+        '2026-12-05',
+        8,
+        7,
+        6
+    ),
+    (9, 'Retouches textile', 1, '2026-12-12', 6, 5, 3),
+    (
+        10,
+        'Remise en état de meubles',
+        2,
+        '2026-12-19',
+        5,
+        3,
+        0
     );
 
 INSERT INTO
@@ -264,14 +348,15 @@ INSERT INTO
     boutique (objet_id, date_rayon, date_sortie)
 VALUES
     (2, '2023-08-20', '2023-12-10'),
-    (3, '2026-10-11', '2026-11-03'),
-    (4, '2026-10-06', '2026-12-03'),
-    (5, '2026-10-06', '2026-11-11'),
-    (6, '2026-10-06', '2026-11-17'),
-    (7, '2026-10-18', '2026-11-25'),
-    (8, '2026-10-10', NULL),
-    (10, '2026-10-18', NULL),
-    (9, '2026-10-30', NULL);
+    (3, '2024-10-11', '2026-11-03'),
+    (4, '2025-10-06', '2026-12-03'),
+    (5, '2026-01-06', '2026-11-11'),
+    (6, '2026-09-06', '2026-11-17'),
+    (7, '2026-09-18', '2026-11-25'),
+    (8, '2026-01-10', NULL),
+    (10, '2026-02-18', NULL),
+    (20, '2026-05-30', NULL),
+    (18, '2026-06-24', NULL);
 
 INSERT INTO
     vente (
