@@ -35,7 +35,54 @@ VALUES
         'jm@hotmail.com',
         '2023-08-13',
         9
+    ),
+    (
+        4,
+        'Benali',
+        'Karim',
+        '0612345678',
+        'karim.benali@exemple.fr',
+        '2026-03-02',
+        4
+    ),
+    (
+        5,
+        'Nguyen',
+        'Thao',
+        '0623456789',
+        'thao.nguyen@exemple.fr',
+        '2025-11-20',
+        12
+    ),
+    (
+        6,
+        'Dubois',
+        'Paul',
+        '0634567890',
+        'paul.dubois@exemple.fr',
+        '2026-10-08',
+        1
+    ),
+    (
+        7,
+        'Diallo',
+        'Aminata',
+        '0645678901',
+        'aminata.diallo@exemple.fr',
+        '2024-05-14',
+        18
+    ),
+    (
+        8,
+        'Moreau',
+        'Inès',
+        '0656789012',
+        'ines.moreau@exemple.fr',
+        '2026-11-12',
+        0
     );
+
+
 
 INSERT INTO
     benevole (
@@ -101,7 +148,6 @@ INSERT INTO
         nom_atelier,
         id_benevole,
         date_atelier,
-        duree_atelier,
         nb_places,
         nb_inscrits,
         nb_presences
@@ -112,27 +158,16 @@ VALUES
         'Réparation d''une lampe',
         3,
         '2026-10-10',
-        '2 hours',
         8,
         2,
         2
     ),
-    (
-        2,
-        'Retouches textile',
-        1,
-        '2026-10-17',
-        '3 hours',
-        6,
-        2,
-        1
-    ),
+    (2, 'Retouches textile', 1, '2026-10-17', 6, 2, 1),
     (
         3,
         'Remise en état de meubles',
         2,
         '2026-10-24',
-        '4 hours',
         5,
         3,
         3
@@ -165,7 +200,17 @@ VALUES
     (22, 9, 0.9, 'hors service', 'jouets'),
     (23, 10, 6.3, 'bon état', 'mobilier'),
     (24, 10, 2.2, 'à réparer', 'vaisselle'),
-    (25, 11, 1.6, 'à réparer', 'électroménager');
+    (25, 11, 1.6, 'à réparer', 'électroménager'),
+    (26, 2, 4.8, 'hors service', 'électroménager'),
+    (27, 4, 0.7, 'hors service', 'jouets'),
+    (28, 5, 9.5, 'hors service', 'mobilier'),
+    (29, 5, 1.3, 'hors service', 'électroménager'),
+    (30, 6, 0.4, 'hors service', 'vaisselle'),
+    (31, 7, 2.2, 'hors service', 'textile'),
+    (32, 8, 6.1, 'hors service', 'électroménager'),
+    (33, 9, 0.9, 'hors service', 'jouets'),
+    (34, 10, 11.0, 'hors service', 'mobilier'),
+    (35, 11, 3.7, 'hors service', 'électroménager');
 
 INSERT INTO
     participation (adherent_id, session_id, present)
@@ -189,13 +234,31 @@ INSERT INTO
 VALUES
     (1, 3, 1, 'Réussie', 45),
     (2, 9, 2, 'Réussie', 30),
-    (3, 1, 3, 'Echouée', 90);
+    (3, 1, 3, 'Echouée', 90),
+    (4, 7, 1, 'Réussie', 20),
+    (5, 11, 2, 'Réussie', 75),
+    (6, 15, 2, 'Echouée', 40),
+    (7, 18, 3, 'Réussie', 120),
+    (8, 19, 1, 'Echouée', 55),
+    (9, 24, 2, 'Réussie', 35),
+    (10, 25, 3, 'Réussie', 50),
+    (11, 9, 3, 'Réussie', 15);
 
 INSERT INTO
     recyclage (id, type, objet_id)
 VALUES
     (1, 'Pièces Détachées', 8),
-    (2, 'Dechetterie', 1);
+    (2, 'Dechetterie', 1),
+    (7, 'Pièces Détachées', 26),
+    (8, 'Dechetterie', 27),
+    (9, 'Dechetterie', 28),
+    (10, 'Pièces Détachées', 29),
+    (11, 'Dechetterie', 30),
+    (12, 'Dechetterie', 31),
+    (13, 'Pièces Détachées', 32),
+    (14, 'Dechetterie', 33),
+    (15, 'Dechetterie', 34),
+    (16, 'Pièces Détachées', 35);
 
 INSERT INTO
     boutique (objet_id, date_rayon, date_sortie)

@@ -64,7 +64,6 @@ CREATE TABLE
         nom_atelier VARCHAR(50) NOT NULL,
         id_benevole INTEGER NOT NULL REFERENCES benevole (id_benevole),
         date_atelier DATE NOT NULL,
-        duree_atelier INTERVAL NOT NULL,
         nb_places NUMERIC NOT NULL,
         nb_inscrits NUMERIC NOT NULL,
         nb_presences NUMERIC NOT NULL
