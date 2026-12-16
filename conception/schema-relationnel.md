@@ -1,21 +1,19 @@
-Boutique (NomBoutique, #IdObjet, DateRayon)
+Boutique (NomBoutique,**#IdObjet**, DateRayon)
 
-Adherents (NumAdherent, NomAdherent, PrenomAdherent, TelAdherent, MailAdherent, DateAdhesion, NbDepots)
+Adherents (**NumAdherent**, NomAdherent, PrenomAdherent, TelAdherent, MailAdherent, DateAdhesion, NbDepots)
 
-Atelier (NumSession, NomAtelier, DateAtelier, NbPlaces, NbInscrits, NbPresences #NumAdherent, #IdBenevole)
+Atelier (**NumSession**, NomAtelier, DateAtelier, NbPlaces, NbInscrits, NbPresences, #IdBenevole)
 
-Benevoles (IdBenevole, NomBenevole, PrenomBenevole, Compétence(s), DateArrivee)
+Benevoles (**IdBenevole**, NomBenevole, PrenomBenevole, Compétence(s), DateArrivee)
 
-Objets (IdObjet, #NumAdherent CatObjet, EtatObjet, PoidsObjet)
+Objets (**IdObjet**, CatObjet, EtatObjet, PoidsObjet)
 
-Depose (type, nbObjets, #IdObjet, DateDepose)
+Depose (type, nbObjets, **#objet**, DateDepose)
 
-Ventes (IdFacture, #IdAdherent, #IdObjet, DateFacture, PrixVente QtéVente, MontantRemise, ModePaiement)
+Ventes (**IdFacture**, **#IdObjet**, DateFacture, PrixVente QtéVente, MontantRemise, ModePaiement)
 
-Reparations (#IdObjet, #NumSession, DateDebut, DateFin)
+Reparations (**#IdObjet**, **#NumSession**, temps_reparation, reparateur)
 
-Participation (#NumAdherent, #NumSession)
+Participation (**#NumAdherent**, **#NumSession**)
 
-Collectes (NumCollecte, Type, NbObjets)
-
-Recyclage (type, #idObjet)
+Recyclage (type, **#idObjet**)
