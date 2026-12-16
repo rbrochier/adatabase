@@ -18,7 +18,15 @@ CREATE TYPE etat_objet AS ENUM ('bon état', 'à réparer', 'hors service');
 
 CREATE TYPE statut_reparation AS ENUM ('Réussie', 'Echouée');
 
-
+CREATE TYPE competence_benevole AS ENUM (
+    'couture',
+    'électricité',
+    'menuiserie',
+    'informatique',
+    'vente',
+    'administratif',
+    'lutherie'
+);
 CREATE TABLE
     adherent (
         id_adherent INTEGER PRIMARY KEY,
@@ -37,7 +45,7 @@ CREATE TABLE
         prenom_benevole VARCHAR(50) NOT NULL,
         tel_benevole VARCHAR(10) NOT NULL,
         mail_benevole VARCHAR(50) NOT NULL UNIQUE,
-        competence VARCHAR(50) NOT NULL,
+        competences competence_benevole NOT NULL,
         date_arrivee DATE NOT NULL
     );
 
@@ -48,7 +56,6 @@ CREATE TABLE
         adherent_id INTEGER NOT NULL REFERENCES adherent (id_adherent),
         nb_objets INTEGER NOT NULL,
         date_depose DATE NOT NULL
-       
     );
 
 CREATE TABLE
@@ -77,7 +84,7 @@ CREATE TABLE
         id INTEGER PRIMARY KEY,
         objet_id INTEGER NOT NULL REFERENCES objet (id_objet),
         session_id INTEGER NOT NULL REFERENCES atelier (id_session),
-        statut statut_reparation NOT NULL, 
+        statut statut_reparation NOT NULL,
         temps_reparation NUMERIC NOT NULL
     );
 
@@ -95,7 +102,7 @@ CREATE TABLE
         prix_vente NUMERIC NOT NULL,
         date_vente TIMESTAMP NOT NULL,
         qte_vente INTEGER NOT NULL,
-        montant_remise NUMERIC, 
+        montant_remise NUMERIC,
         reglement mode_paiement NOT NULL
     );
 
