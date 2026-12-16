@@ -90,10 +90,10 @@ CREATE TABLE
 
 CREATE TABLE
     boutique (
-        id INTEGER PRIMARY KEY,
+       
         objet_id INTEGER NOT NULL REFERENCES objet (id_objet),
         date_rayon DATE NOT NULL, 
-        date_sortie DATE NOT NULL
+        date_sortie DATE 
     );
 
 CREATE TABLE
