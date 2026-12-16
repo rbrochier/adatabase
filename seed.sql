@@ -79,9 +79,21 @@ VALUES
 INSERT INTO
     depose (id, type, adherent_id, nb_objets, date_depose)
 VALUES
-    (1, 'À Domicile', 3, 2, '2023-08-13'),
+    (1, 'À Domicile', 3, 2, '2026-08-13'),
     (2, 'Sur Place', 1, 1, '2026-10-03'),
-    (3, 'Sur Place', 2, 6, '2026-10-05');
+    (3, 'Sur Place', 2, 6, '2026-10-05'),
+    (4, 'À Domicile', 3, 2, '2026-11-01'),
+    (5, 'Sur Place', 1, 1, '2026-11-03'),
+    (6, 'Sur Place', 2, 6, '2026-11-05'),
+    (7, 'À Domicile', 3, 2, '2026-11-13'),
+    (8, 'Sur Place', 1, 1, '2026-11-14'),
+    (9, 'Sur Place', 2, 6, '2026-10-017'),
+    (10, 'À Domicile', 3, 2, '2026-08-18'),
+    (11, 'Sur Place', 1, 1, '2026-11-18'),
+    (12, 'Sur Place', 2, 6, '2026-11-20'),
+    (13, 'À Domicile', 3, 2, '2026-11-20'),
+    (14, 'Sur Place', 1, 1, '2026-11-21'),
+    (15, 'Sur Place', 2, 6, '2026-11-21');
 
 INSERT INTO
     atelier (
@@ -137,18 +149,34 @@ VALUES
     (6, 3, 2.1, 'bon état', 'textile'),
     (7, 3, 0.9, 'à réparer', 'jouets'),
     (8, 3, 5.0, 'hors service', 'électroménager'),
-    (9, 3, 1.5, 'à réparer', 'textile');
+    (9, 3, 1.5, 'à réparer', 'textile'),
+    (10, 4, 4.2, 'bon état', 'vaisselle'),
+    (11, 4, 8.7, 'à réparer', 'mobilier'),
+    (12, 4, 0.8, 'bon état', 'livres'),
+    (13, 5, 3.4, 'hors service', 'électroménager'),
+    (14, 5, 1.2, 'bon état', 'textile'),
+    (15, 6, 0.5, 'à réparer', 'jouets'),
+    (16, 6, 0.7, 'bon état', 'jouets'),
+    (17, 6, 1.9, 'bon état', 'vaisselle'),
+    (18, 7, 15.0, 'à réparer', 'mobilier'),
+    (19, 8, 2.6, 'à réparer', 'électroménager'),
+    (20, 8, 0.3, 'bon état', 'livres'),
+    (21, 9, 1.4, 'bon état', 'textile'),
+    (22, 9, 0.9, 'hors service', 'jouets'),
+    (23, 10, 6.3, 'bon état', 'mobilier'),
+    (24, 10, 2.2, 'à réparer', 'vaisselle'),
+    (25, 11, 1.6, 'à réparer', 'électroménager');
 
 INSERT INTO
-    participation (adherent_id, session_id)
+    participation (adherent_id, session_id, present)
 VALUES
-    (1, 1),
-    (2, 1),
-    (2, 2),
-    (3, 2),
-    (1, 3),
-    (2, 3),
-    (3, 3);
+    (1, 1, true),
+    (2, 1, true),
+    (2, 2, false),
+    (3, 2, true),
+    (1, 3, false),
+    (2, 3, true),
+    (3, 3, false);
 
 INSERT INTO
     reparation (
@@ -170,14 +198,14 @@ VALUES
     (2, 'Dechetterie', 1);
 
 INSERT INTO
-    boutique (id, objet_id, date_rayon)
+    boutique (id, objet_id, date_rayon, date_sortie)
 VALUES
-    (1, 2, '2023-08-20'),
-    (2, 3, '2026-10-11'),
-    (3, 4, '2026-10-06'),
-    (4, 5, '2026-10-06'),
-    (5, 6, '2026-10-06'),
-    (6, 9, '2026-10-18');
+    (1, 2, '2023-08-20', '2023-12-10'),
+    (2, 3, '2026-10-11','2026-11-03'),
+    (3, 4, '2026-10-06','2026-12-03'),
+    (4, 5, '2026-10-06','2026-11-11'),
+    (5, 6, '2026-10-06','2026-11-17'),
+    (6, 9, '2026-10-18','2026-11-25');
 
 INSERT INTO
     vente (

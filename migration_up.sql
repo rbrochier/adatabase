@@ -92,7 +92,8 @@ CREATE TABLE
     boutique (
         id INTEGER PRIMARY KEY,
         objet_id INTEGER NOT NULL REFERENCES objet (id_objet),
-        date_rayon DATE NOT NULL
+        date_rayon DATE NOT NULL, 
+        date_sortie DATE NOT NULL
     );
 
 CREATE TABLE
@@ -110,6 +111,7 @@ CREATE TABLE
     participation (
         adherent_id INTEGER NOT NULL REFERENCES adherent (id_adherent),
         session_id INTEGER NOT NULL REFERENCES atelier (id_session),
+        present BOOLEAN NOT NULL,
         UNIQUE (adherent_id, session_id)
     );
 
