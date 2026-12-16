@@ -83,6 +83,7 @@ CREATE TABLE
         id INTEGER PRIMARY KEY,
         objet_id INTEGER NOT NULL REFERENCES objet (id_objet),
         session_id INTEGER NOT NULL REFERENCES atelier (id_session),
+        reparateur INTEGER NOT NULL REFERENCES benevole (id_benevole),
         statut statut_reparation NOT NULL,
         temps_reparation NUMERIC NOT NULL
     );

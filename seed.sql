@@ -312,21 +312,19 @@ INSERT INTO
         id,
         objet_id,
         session_id,
+        reparateur,
         statut,
         temps_reparation
     )
 VALUES
-    (1, 3, 1, 'Réussie', 45),
-    (2, 9, 2, 'Réussie', 30),
-    (3, 1, 3, 'Echouée', 90),
-    (4, 7, 1, 'Réussie', 20),
-    (5, 11, 2, 'Réussie', 75),
-    (6, 15, 2, 'Echouée', 40),
-    (7, 18, 3, 'Réussie', 120),
-    (8, 19, 1, 'Echouée', 55),
-    (9, 24, 2, 'Réussie', 35),
-    (10, 25, 3, 'Réussie', 50),
-    (11, 9, 3, 'Réussie', 15);
+    (1, 3,  1, 1, 'Réussie', 45),
+    (2, 9,  1, 1, 'Echouée', 60),
+    (3, 6,  2, 4, 'Réussie', 30),
+    (4, 15, 2, 4, 'Réussie', 20),
+    (5, 8,  3, 3, 'Réussie', 40),
+    (6, 16, 3, 3, 'Echouée', 35),
+    (7, 18, 4, 1, 'Réussie', 50),
+    (8, 25, 5, 5, 'Réussie', 55);
 
 INSERT INTO
     recyclage (id, type, objet_id)
